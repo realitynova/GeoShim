@@ -12,6 +12,8 @@ jobs:
           rm -rf $HOME/theos/sdks
           git clone --depth 1 $H/theos/sdks.git $HOME/theos/sdks
           find $HOME/theos -name "roothide.h" -exec sh -c 'for sdk in $HOME/theos/sdks/*.sdk/usr/include; do cp "$1" "$sdk/"; done' _ {} \;
+          git clone --depth 1 $H/opa334/libSandy.git
+          find libSandy -name "libSandy.tbd" -exec cp {} $HOME/theos/lib/ \;
           cd GeoShim
           THEOS=$HOME/theos make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
