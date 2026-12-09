@@ -9,6 +9,7 @@ jobs:
           H='https://github.com'
           git clone --depth 1 $H/regulad/GeoShim.git
           git clone --depth 1 --recursive $H/theos/theos.git $HOME/theos
+          rm -rf $HOME/theos/sdks
           git clone --depth 1 $H/theos/sdks.git $HOME/theos/sdks
           cd GeoShim
           THEOS=$HOME/theos make package FINALPACKAGE=1
