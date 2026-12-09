@@ -12,7 +12,8 @@ jobs:
           rm -rf $HOME/theos/sdks
           git clone --depth 1 $H/theos/sdks.git $HOME/theos/sdks
           cd GeoShim
-          THEOS=$HOME/theos make package FINALPACKAGE=1
+          sed -i '' 's/roothide/rootless/g' Makefile
+          THEOS=$HOME/theos THEOS_PACKAGE_SCHEME=rootless make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
         with:
           name: GeoShim
