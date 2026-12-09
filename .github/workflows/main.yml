@@ -12,14 +12,15 @@ jobs:
           rm -rf $HOME/theos/sdks
           git clone --depth 1 $H/theos/sdks.git $HOME/theos/sdks
           find $HOME/theos -name "roothide.h" -exec sh -c 'for sdk in $HOME/theos/sdks/*.sdk/usr/include; do cp "$1" "$sdk/"; done' _ {} \;
-          for sdk in $HOME/theos/sdks/*.sdk; do [ -d "$sdk/System/Library/PrivateFrameworks/Preferences.framework" ] && cp -R "$sdk/System/Library/PrivateFrameworks/Preferences.framework" "$sdk/System/Library/Frameworks/"; done
+          for sdk in $HOME/theos/sdks/*.sdk; do mkdir -p "$sdk/System/Library/Frameworks/Preferences.framework"; printf -- "--- !tapi-tbd-v3\narchs: [ arm64, arm64e ]\nplatform: ios\ninstall-name: /System/Library/PrivateFrameworks/Preferences.framework/Preferences\nexports:\n  - archs: [ arm64, arm64e ]\n    objc-classes: [ PSListController, PSSpecifier ]\n...\n" > "$sdk/System/Library/Frameworks/Preferences.framework/Preferences.tbd"; done
           mkdir -p $HOME/theos/lib/iphone/roothide $HOME/theos/lib/iphone/rootless
           printf -- "--- !tapi-tbd-v3\narchs: [ arm64, arm64e ]\nplatform: ios\ninstall-name: /usr/lib/libsandy.dylib\nexports:\n  - archs: [ arm64, arm64e ]\n    symbols: [ _libSandy_applyProfile, _libSandySupportTryLoadProfile ]\n...\n" > /tmp/libsandy.tbd
           cp /tmp/libsandy.tbd $HOME/theos/lib/
           cp /tmp/libsandy.tbd $HOME/theos/lib/iphone/roothide/
           cp /tmp/libsandy.tbd $HOME/theos/lib/iphone/rootless/
           cd GeoShim
-          THEOS=$HOME/theos make package FINALPACKAGE=1
+          SDK=$(ls -d $HOME/theos/sdks/*.sdk | tail -n 1)
+          THEOS=$HOME/theos make package FINALPACKAGE=1 SYSROOT="$SDK"
       - uses: actions/upload-artifact@v4
         with:
           name: GeoShim
