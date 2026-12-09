@@ -8,12 +8,12 @@ jobs:
           brew install ldid fakeroot
           H='https://github.com'
           git clone --depth 1 $H/regulad/GeoShim.git
-          git clone --depth 1 --recursive $H/theos/theos.git $HOME/theos
+          git clone --depth 1 --recursive $H/roothide/theos.git $HOME/theos
           rm -rf $HOME/theos/sdks
           git clone --depth 1 $H/theos/sdks.git $HOME/theos/sdks
+          find $HOME/theos -name "roothide.h" -exec sh -c 'for sdk in $HOME/theos/sdks/*.sdk/usr/include; do cp "$1" "$sdk/"; done' _ {} \;
           cd GeoShim
-          sed -i '' 's/roothide/rootless/g' Makefile
-          THEOS=$HOME/theos THEOS_PACKAGE_SCHEME=rootless make package FINALPACKAGE=1
+          THEOS=$HOME/theos make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
         with:
           name: GeoShim
