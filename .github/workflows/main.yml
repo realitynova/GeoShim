@@ -5,12 +5,11 @@ jobs:
     runs-on: macos-latest
     steps:
       - run: |
+          brew install ldid fakeroot
           H='https://github.com'
-          git clone $H/regulad/GeoShim.git
-          git clone --recursive $H/theos/theos.git $HOME/theos
-          curl -LO $H/theos/sdks/archive/master.zip
-          unzip -q master.zip
-          mv sdks-master/*.sdk $HOME/theos/sdks/
+          git clone --depth 1 $H/regulad/GeoShim.git
+          git clone --depth 1 --recursive $H/theos/theos.git $HOME/theos
+          git clone --depth 1 $H/theos/sdks.git $HOME/theos/sdks
           cd GeoShim
           THEOS=$HOME/theos make package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
