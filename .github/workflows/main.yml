@@ -1,1 +1,19 @@
-bs":{"b":{"runs-on":"macos-latest","steps":[{"run":"git clone https://github.com && git clone --recursive https://github.com $HOME/theos && curl -LO https://github.com && unzip -q master.zip && mv sdks-master/*.sdk $HOME/theos/sdks/ && cd GeoShim && THEOS=$HOME/theos make package FINALPACKAGE=1"},{"uses":"actions/upload-artifact@v4","with":{"name":"GeoShim","path":"GeoShim/packages/*.deb"}}]}}}
+name: Build
+on: [push]
+jobs:
+  b:
+    runs-on: macos-latest
+    steps:
+      - run: |
+          H='https://github.com'
+          git clone $H/regulad/GeoShim.git
+          git clone --recursive $H/theos/theos.git $HOME/theos
+          curl -LO $H/theos/sdks/archive/master.zip
+          unzip -q master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
+          cd GeoShim
+          THEOS=$HOME/theos make package FINALPACKAGE=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GeoShim
+          path: GeoShim/packages/*.deb
