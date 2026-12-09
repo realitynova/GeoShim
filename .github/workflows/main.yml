@@ -15,15 +15,3 @@ jobs:
           find $HOME/theos -name "roothide.h" -exec cp {} "$SDK/usr/include/" \;
           mkdir -p "$SDK/System/Library/Frameworks/Preferences.framework" "$SDK/System/Library/PrivateFrameworks/Preferences.framework"
           printf -- "--- !tapi-tbd-v3\narchs: [ arm64, arm64e ]\nplatform: ios\ninstall-name: /System/Library/PrivateFrameworks/Preferences.framework/Preferences\nexports:\n  - archs: [ arm64, arm64e ]\n    objc-classes: [ PSListController, PSSpecifier ]\n...\n" > "$SDK/System/Library/Frameworks/Preferences.framework/Preferences.tbd"
-          cp "$SDK/System/Library/Frameworks/Preferences.framework/Preferences.tbd" "$SDK/System/Library/PrivateFrameworks/Preferences.framework/"
-          mkdir -p $HOME/theos/lib/iphone/roothide $HOME/theos/lib/iphone/rootless
-          printf -- "--- !tapi-tbd-v3\narchs: [ arm64, arm64e ]\nplatform: ios\ninstall-name: /usr/lib/libsandy.dylib\nexports:\n  - archs: [ arm64, arm64e ]\n    symbols: [ _libSandy_applyProfile, _libSandySupportTryLoadProfile ]\n...\n" > /tmp/libsandy.tbd
-          cp /tmp/libsandy.tbd $HOME/theos/lib/
-          cp /tmp/libsandy.tbd $HOME/theos/lib/iphone/roothide/
-          cp /tmp/libsandy.tbd $HOME/theos/lib/iphone/rootless/
-          cd GeoShim
-          THEOS=$HOME/theos make package FINALPACKAGE=1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GeoShim
-          path: GeoShim/packages/*.deb
